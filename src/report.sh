@@ -3,11 +3,6 @@
 HOME_DIR='/home/cisa'
 SHARED_DIR=$HOME_DIR'/shared'
 
-# Prepare fonts
-echo "Preparing fonts..."
-cp ./fonts/* /usr/share/fonts/truetype/
-fc-cache -f
-
 echo 'Waiting for saver'
 while [ "$(redis-cli -h redis get saving_complete)" != "true" ]; do
   sleep 5
@@ -21,7 +16,7 @@ echo "Saver finished"
 # redis-cli -h redis del saving_complete
 
 echo "Creating reporting folder..."
-mkdir -p $SHARED_DIR/artifacts/reporting/trustymail_reports
+mkdir --parents $SHARED_DIR/artifacts/reporting/trustymail_reports
 
 # Generate agency reports
 # TODO? Separate cyhy reports from non-cyhy reports
@@ -34,14 +29,14 @@ $HOME_DIR/report/create_all_reports.py
 
 # Archive artifacts folder
 # echo 'Archiving Results...'
-# mkdir -p $SHARED_DIR/archive/
+# mkdir --parents $SHARED_DIR/archive/
 # cd $SHARED_DIR
 # TODAY=$(date +'%Y-%m-%d')
 # mv artifacts artifacts_$TODAY
-# tar -czf $SHARED_DIR/archive/artifacts_$TODAY.tar.gz artifacts_$TODAY/
+# tar --create --directory=$SHARED_DIR --file=$SHARED_DIR/archive/artifacts_$TODAY.tar.gz --gzip artifacts_$TODAY/
 # Clean up
 # echo 'Cleaning up'
-# rm -rf artifacts_$TODAY
+# rm --force --recursive artifacts_$TODAY
 
 # Let redis know we're done.  We let the pshtt_reporter container do
 # the actual shutdown.  If that container isn't being used, though,

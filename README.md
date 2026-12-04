@@ -30,7 +30,7 @@ expects the secrets in a different location.
 To run the `cisagov/trustymail_reporter` image via Docker:
 
 ```console
-docker run cisagov/trustymail_reporter:1.7.9
+docker run cisagov/trustymail_reporter:2.0.0-rc.4
 ```
 
 ### Running with Docker Compose ###
@@ -43,7 +43,7 @@ docker run cisagov/trustymail_reporter:1.7.9
 
     services:
       trustymail_reporter:
-        image: cisagov/trustymail_reporter:1.7.9
+        image: cisagov/trustymail_reporter:2.0.0-rc.4
         volumes:
           - type: bind
             source: <your_log_dir>
@@ -102,7 +102,7 @@ environment variables.  See the
 
     services:
       trustymail_reporter:
-        image: cisagov/trustymail_reporter:1.7.9
+        image: cisagov/trustymail_reporter:2.0.0-rc.4
         volumes:
           - type: bind
             source: <your_log_dir>
@@ -141,7 +141,7 @@ environment variables.  See the
 1. Pull the new image:
 
     ```console
-    docker pull cisagov/trustymail_reporter:1.7.9
+    docker pull cisagov/trustymail_reporter:2.0.0-rc.4
     ```
 
 1. Recreate and run the container by following the [previous instructions](#running-with-docker).
@@ -177,13 +177,13 @@ and then update dependencies as you would above.
 The images of this container are tagged with [semantic
 versions](https://semver.org) of the underlying example project that they
 containerize.  It is recommended that most users use a version tag (e.g.
-`:1.7.9`).
+`:2.0.0-rc.4`).
 
 | Image:tag | Description |
 | --------- | ----------- |
-| `cisagov/trustymail_reporter:1.7.9` | An exact release version. |
-| `cisagov/trustymail_reporter:1.7` | The most recent release matching the major and minor version numbers. |
-| `cisagov/trustymail_reporter:1` | The most recent release matching the major version number. |
+| `cisagov/trustymail_reporter:2.0.0-rc.4` | An exact release version. |
+| `cisagov/trustymail_reporter:2.0` | The most recent release matching the major and minor version numbers. |
+| `cisagov/trustymail_reporter:2` | The most recent release matching the major version number. |
 | `cisagov/trustymail_reporter:edge` | The most recent image built from a merge into the `develop` branch of this repository. |
 | `cisagov/trustymail_reporter:nightly` | A nightly build of the `develop` branch of this repository. |
 | `cisagov/trustymail_reporter:latest` | The most recent release image pushed to a container registry.  Pulling an image using the `:latest` tag [should be avoided.](https://vsupalov.com/docker-latest-tag/) |
@@ -197,6 +197,10 @@ Docker Hub for a list of all the supported tags.
 | Mount point | Purpose |
 | ----------- | ------- |
 | /home/cisa/shared | Output |
+
+This container runs as an unprivileged user (UID/GID 2048), so any host
+directory bind mounted to `/home/cisa/shared` must be writable by UID
+2048 (e.g. `chown --recursive 2048:2048 <your_output_dir>`).
 
 ## Ports ##
 
@@ -246,7 +250,7 @@ Build the image locally using this git repository as the [build context](https:/
 
 ```console
 docker build \
-  --tag cisagov/trustymail_reporter:1.7.9 \
+  --tag cisagov/trustymail_reporter:2.0.0-rc.4 \
   https://github.com/cisagov/trustymail_reporter.git#develop
 ```
 
@@ -277,7 +281,7 @@ Docker:
       --file Dockerfile-x \
       --platform linux/amd64 \
       --output type=docker \
-      --tag cisagov/trustymail_reporter:1.7.9 .
+      --tag cisagov/trustymail_reporter:2.0.0-rc.4 .
     ```
 
 ## Contributing ##
