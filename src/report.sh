@@ -4,7 +4,7 @@ HOME_DIR='/home/cisa'
 SHARED_DIR=$HOME_DIR'/shared'
 
 echo 'Waiting for saver'
-while [ "$(redis-cli --host redis get saving_complete)" != "true" ]; do
+while [ "$(redis-cli -h redis get saving_complete)" != "true" ]; do
   sleep 5
 done
 echo "Saver finished"
@@ -13,7 +13,7 @@ echo "Saver finished"
 # it too.  We let that container do the delete.  If that container
 # isn't being used, though, then you'll want to uncomment the next
 # line.
-# redis-cli --host redis del saving_complete
+# redis-cli -h redis del saving_complete
 
 echo "Creating reporting folder..."
 mkdir --parents $SHARED_DIR/artifacts/reporting/trustymail_reports
@@ -41,7 +41,7 @@ $HOME_DIR/report/create_all_reports.py
 # Let redis know we're done.  We let the pshtt_reporter container do
 # the actual shutdown.  If that container isn't being used, though,
 # then you'll instead want to uncomment the shutdown line below.
-redis-cli --host redis set trustymail_reporting_complete true
+redis-cli -h redis set trustymail_reporting_complete true
 
 # This is the end of the line, so tell redis to shutdown
-# redis-cli --host redis shutdown
+# redis-cli -h redis shutdown
